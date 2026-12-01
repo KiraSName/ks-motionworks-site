@@ -30,3 +30,10 @@
 2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → обрати репозиторій.
    Build command: порожньо. Output directory: `/`.
 3. Custom domains → додати свій домен.
+
+## Google Analytics 4 і згода на cookies
+- Один спільний скрипт `js/analytics.js`, підключений у `<head>` кожної сторінки (`index.html`, `privacy.html`, `terms.html`, а сторінки `w/*.html` отримують його з шаблону в `tools/make_share_pages.py`). Нову сторінку створюйте з цим рядком: `<script src="/js/analytics.js" defer></script>` (один раз).
+- Ідентифікатор потоку: `G-5PNSFBEBYM` (змінна `GA_ID` на початку файлу). Скрипт Google вантажиться **лише після кліку «Прийняти»**; вибір зберігається в `localStorage` (`ksm-consent`), змінити його можна за посиланням «Налаштування cookies» у футері.
+- В аналітику йде адреса сторінки й реферер без `?…` і `#…`, без `user_id`; Google Signals і рекламна персоналізація вимкнені.
+- Правила для GA у політиці конфіденційності — розділ 10 у `privacy.html` (UA + EN). Змінюєте поведінку скрипта — оновіть і його.
+- CSP на сайті зараз не задана (немає `_headers`, у `wrangler.jsonc` теж). Якщо додасте, для GA потрібні: `script-src https://www.googletagmanager.com`, `connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`, `img-src https://*.google-analytics.com https://*.googletagmanager.com`. Сторінки `w/*.html` містять інлайн-скрипт перенаправлення (потрібен hash або `'unsafe-inline'`).
