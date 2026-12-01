@@ -2,8 +2,11 @@
  *
  * - Скрипт Google (gtag.js) НЕ завантажується, доки відвідувач не натисне «Прийняти».
  * - Вибір зберігається в localStorage ('ksm-consent'); змінити його можна через «Налаштування cookies» у футері.
- * - В аналітику не передаються персональні дані: адреса сторінки й реферер — без параметрів запиту та #-фрагмента,
+ * - В аналітику не передаються персональні дані: адреса сторінки — без параметрів запиту та #-фрагмента, КРІМ
+ *   перевірених міток кампанії utm_source/medium/campaign/content/term/id (див. safeUtm); реферер — лише домен;
  *   user_id не задається, Google Signals і рекламна персоналізація вимкнені.
+ * - Адреса сторінки з перевіреними UTM фіксується на старті скрипта, тому мітки не губляться, коли згоду
+ *   дають пізніше (кнопка «Прийняти» натискається вже після завантаження сторінки).
  * Підключення: <script src="/js/analytics.js" defer></script> у <head> (один раз на сторінку).
  */
 (function () {
@@ -58,22 +61,55 @@
     ad_personalization: 'denied'
   });
 
-  function stripUrl(u) { return String(u || '').split('#')[0].split('?')[0]; }
+  /* ——— UTM: лише дозволені ключі та перевірені значення ———
+   * Значення проходить, якщо воно: ≤100 символів, складається з літер/цифр/пробілу та . _ ~ + -,
+   * не схоже на телефон (7+ цифр підряд, пробіли й дефіси всередині ігноруються), не містить
+   * довгих «токенових» послідовностей (24+ літер/цифр без роздільників) і не починається з eyJ (JWT).
+   * Решта параметрів URL (email, token, fbclid, gclid, id, ...) не передається ніколи. */
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
+  function cleanUtm(raw) {
+    var v = String(raw == null ? '' : raw).trim();
+    if (!v || v.length > 100) return null;
+    if (!/^[\p{L}\p{N} ._~+-]+$/u.test(v)) return null;
+    if (/\d{7,}/.test(v.replace(/[ ._~+-]/g, ''))) return null;
+    if (/[A-Za-z0-9]{24,}/.test(v) || /^eyJ/.test(v)) return null;
+    return v;
+  }
+  function safeQuery(search) {
+    var out = [];
+    try {
+      var qp = new URLSearchParams(search || '');
+      UTM_KEYS.forEach(function (k) {
+        if (!qp.has(k)) return;
+        var v = cleanUtm(qp.get(k));
+        if (v) out.push(k + '=' + encodeURIComponent(v));
+      });
+    } catch (e) {}
+    return out.length ? '?' + out.join('&') : '';
+  }
+  function originOf(u) { var m = /^(https?:\/\/[^\/?#]+)/i.exec(String(u || '')); return m ? m[1] : ''; }
+  function safeLocation() {
+    var base = (location.origin && location.origin !== 'null') ? location.origin : location.protocol + '//' + location.host;
+    return base + location.pathname + safeQuery(location.search);
+  }
+  // фіксуємо на старті: мітки доживуть до моменту згоди, навіть якщо адресу пізніше змінить history.replaceState
+  var landing = { location: safeLocation(), referrer: originOf(d.referrer) };
+  w.__ksmAnalyticsLanding = landing; // лише для перевірки/налагодження
 
   var loaded = false;
   function loadAnalytics() {
-    if (loaded) return;
-    loaded = true;
     w['ga-disable-' + GA_ID] = false;
     gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (loaded) return; // повторна згода на тій самій сторінці: скрипт уже на місці, достатньо зняти заборону
+    loaded = true;
     var s = d.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     d.head.appendChild(s);
     gtag('js', new Date());
     gtag('config', GA_ID, {
-      page_location: stripUrl(location.href),
-      page_referrer: stripUrl(d.referrer),
+      page_location: landing.location,
+      page_referrer: landing.referrer,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
@@ -140,6 +176,13 @@
   }
 
   function showBanner() {
+    // модальне вікно плеєра (<dialog>) перекриває банер і блокує клік по ньому: чекаємо, поки його закриють
+    var dlg = d.querySelector('dialog[open]');
+    if (dlg) {
+      var again = function () { dlg.removeEventListener('close', again); showBanner(); };
+      dlg.addEventListener('close', again);
+      return;
+    }
     if (!banner) buildBanner();
     paint();
     banner.hidden = false;
@@ -161,6 +204,14 @@
     settingsLink.addEventListener('click', function (e) { e.preventDefault(); showBanner(); btnNo.focus(); });
     host.appendChild(settingsLink);
   }
+
+  // згода змінена в іншій вкладці — застосовуємо й тут
+  w.addEventListener('storage', function (e) {
+    if (e.key !== KEY) return;
+    var c = getChoice();
+    if (c === 'granted') { hideBanner(); loadAnalytics(); }
+    else if (c === 'denied') { hideBanner(); revokeAnalytics(); }
+  });
 
   function init() {
     addSettingsLink();
