@@ -199,3 +199,14 @@ html[lang="en"] [data-l="uk"],html[lang="uk"] [data-l="en"]{display:none}
 .legal li{margin-bottom:.4em}
 .legal a{color:var(--yellow)}
 .legal .lead{font-size:18px;border-left:4px solid var(--yellow);padding-left:16px}
+
+/* ——— банер згоди на аналітичні cookies (js/analytics.js) ——— */
+.ksm-cookie{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:16px var(--pad);background:var(--ink-2);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.ksm-cookie[hidden]{display:none}
+.ksm-cookie-text{flex:1 1 420px;margin:0;font-size:15px;color:var(--text)}
+.ksm-cookie-text a{color:var(--yellow)}
+.ksm-cookie-actions{display:flex;gap:10px;flex:0 0 auto}
+.ksm-cookie .btn{padding:11px 20px;font-size:15px;appearance:none}
+.ksm-cookie .btn-ghost{background:transparent;color:var(--text)}
+.ksm-cookie .btn-ghost:hover{border-color:var(--mist)}
+@media (max-width:600px){.ksm-cookie-actions{flex:1 1 100%}.ksm-cookie .btn{flex:1;width:auto}}

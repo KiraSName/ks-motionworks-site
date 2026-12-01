@@ -40,6 +40,7 @@ TPL = """<!doctype html>
 <meta name="twitter:image" content="{img}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>location.replace('/' + location.search + '#w={id}');</script>
+<script src="/js/analytics.js" defer></script>
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B1640;color:#EEF1FB;font:16px system-ui,sans-serif}}a{{color:#FFD23F}}</style>
 </head>
 <body>
