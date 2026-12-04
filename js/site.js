@@ -15,6 +15,8 @@
       'cat.all': 'Усі', 'cat.motion': 'Заставки й моушн', 'cat.infographics': 'Інфографіка й карти',
       'cat.video': 'Відео й реклама', 'cat.creatives': 'Рекламні креативи', 'cat.automation': 'Автоматизація AE', 'cat.experiments': 'Експерименти',
       'cases.h2': 'Автоматизація: три кейси для телеканалів',
+      'cases.teaser': 'Коротко про три кейси. Повні описи, скриншоти й демо — на окремій сторінці.',
+      'cases.all': 'Усі кейси автоматизації', 'case.more': 'Докладніше', 'auto.title': 'Автоматизація для телеканалів: три кейси — Ks Motionworks',
       'cases.lead': 'Від підготовлених матеріалів до готового випуску: що автоматизовано, що перевіряє оператор і який результат.',
       'case.manual': 'Що автоматизували', 'case.steps': 'Етапи', 'case.check': 'Що перевіряє оператор', 'case.result': 'Результат',
       'case.watch': 'Дивитися ролик', 'case.zoom': 'Збільшити', 'case.full': 'Повний приклад випуску · 2:31', 'case.tool': 'Пов’язаний інструмент',
@@ -51,6 +53,8 @@
       'cat.all': 'All', 'cat.motion': 'Openers & motion', 'cat.infographics': 'Infographics & maps',
       'cat.video': 'Video & ads', 'cat.creatives': 'Ad creatives', 'cat.automation': 'AE automation', 'cat.experiments': 'Experiments',
       'cases.h2': 'Automation: three cases for TV channels',
+      'cases.teaser': 'A short look at three cases. Full descriptions, screenshots and demos are on a separate page.',
+      'cases.all': 'All automation cases', 'case.more': 'Read more', 'auto.title': 'Automation for TV channels: three cases — Ks Motionworks',
       'cases.lead': 'From prepared materials to a finished episode: what was automated, what the operator checks and the result.',
       'case.manual': 'What was automated', 'case.steps': 'Stages', 'case.check': 'What the operator checks', 'case.result': 'Result',
       'case.watch': 'Watch the video', 'case.zoom': 'Enlarge', 'case.full': 'Full example episode · 2:31', 'case.tool': 'Linked tool',
@@ -194,7 +198,8 @@
   var $ = function (s) { return document.querySelector(s); };
   // ?preview=1 — локальний перегляд матеріалів, що чекають погодження (media/_pending/..., див. README)
   var PREVIEW = /[?&]preview=1(&|$)/.test(location.search) && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  function base(x) { return x.dir || 'media/' + x.id; }
+  var ROOT = document.documentElement.getAttribute('data-root') || '';
+  function base(x) { return ROOT + (x.dir || 'media/' + x.id); }
   function eff(w) { return PREVIEW && w.preview ? Object.assign({}, w, w.preview) : w; }
   function shown() { return WORKS.filter(function (w) { return !w.pending || PREVIEW; }).map(eff); }
   function byId(id) { return shown().filter(function (w) { return w.id === id; })[0]; }
@@ -222,7 +227,7 @@
 
   /* ——— роботи ——— */
   function renderFilters() {
-    var box = $('#filters'); box.textContent = '';
+    var box = $('#filters'); if (!box) return; box.textContent = '';
     CATS.forEach(function (c) {
       var all = shown();
       var n = c === 'all' ? all.length : all.filter(function (w) { return w.cat === c; }).length;
@@ -235,10 +240,11 @@
     });
   }
   function renderGrid() {
-    var grid = $('#grid'); grid.textContent = '';
+    var grid = $('#grid'); if (!grid) return; grid.textContent = '';
     shown().filter(function (w) { return cat === 'all' || w.cat === cat; }).forEach(function (w) {
-      var isImg = w.type === 'image';
-      var b = el('button', 'tile' + (w.square ? ' is-square' : w.vertical ? ' is-vertical' : '')); b.type = 'button';
+      var isImg = w.type === 'image', isCase = w.type === 'case';
+      var b = isCase ? el('a', 'tile') : el('button', 'tile' + (w.square ? ' is-square' : w.vertical ? ' is-vertical' : ''));
+      if (isCase) b.href = w.href; else b.type = 'button';
       var m = el('span', 'tile-media');
       var img = el('img'); img.src = base(w) + (isImg ? '/poster.webp' : '/poster.jpg'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       m.appendChild(img);
@@ -248,12 +254,12 @@
       b.appendChild(el('span', 'tile-ctx', w.ctx[lang] || w.ctx.uk));
       var pv = null;
       b.addEventListener('pointerenter', function (e) {
-        if (isImg || e.pointerType !== 'mouse' || pv) return;
+        if (isImg || isCase || e.pointerType !== 'mouse' || pv) return;
         pv = guard(el('video')); pv.muted = true; pv.loop = true; pv.playsInline = true; pv.src = base(w) + '/preview.mp4';
         m.insertBefore(pv, m.lastChild); var p = pv.play(); if (p && p.catch) p.catch(function () {});
       });
       b.addEventListener('pointerleave', function () { if (pv) { pv.remove(); pv = null; } });
-      b.addEventListener('click', function () { openPlayer(w); });
+      if (!isCase) b.addEventListener('click', function () { openPlayer(w); });
       grid.appendChild(b);
     });
   }
@@ -339,6 +345,7 @@
       title: { uk: '«До уваги вінничан»: мапа й інформаційні блоки з DOCX і WAV', en: '“Do Uvahy Vinnychan”: a map and info blocks from DOCX and WAV' },
       ctx: { uk: 'Телеканал ВІТА', en: 'Vita TV channel' },
       ctxNew: { uk: ' · ролик близько 59 с', en: ' · video of about 59 s' },
+      short: { uk: 'Мапа з адресами та інформаційні блоки з документа DOCX і WAV-начитки.', en: 'A map with addresses and information blocks from a DOCX and a WAV voice-over.' },
       manual: { uk: 'Складання мапи з адресами та інформаційних блоків із документа DOCX і затвердженої WAV-начитки, а також підготовка таймінгів за маркерами начитки.',
                 en: 'Building the map with addresses and the information blocks from a DOCX and the approved WAV voice-over, plus preparing timings from the voice-over markers.' },
       steps: [
@@ -365,13 +372,14 @@
       neutral: { t: { uk: 'Мікроновини', en: 'Micronews' }, d: { uk: 'Текст + фото → композиції в After Effects', en: 'Script + photos → After Effects comps' } },
       title: { uk: '«Мікроновини»: композиції з тексту й фото', en: '“Micronews”: compositions from a script and photos' },
       ctx: { uk: 'Телеканал ВІТА', en: 'Vita TV channel' },
-      ctxNew: { uk: ' · MP4 9,4 с — приклад однієї готової новини', en: ' · 9.4 s MP4 as an example of one finished news item' },
+      posterCaption: { uk: 'Приклад однієї готової новини, 9 с', en: 'Example of one finished news item, 9 sec' },
+      short: { uk: 'Композиції з тексту новин і фото, поставлені в чергу рендеру.', en: 'Compositions from news text and photos, placed in the render queue.' },
       manual: { uk: 'Створення композицій із тексту новин і фото: скрипт зіставляє ключові слова із зображеннями й ставить композиції в чергу рендеру.',
                 en: 'Creating compositions from the news text and photos: the script matches keywords to images and puts the compositions in the render queue.' },
       steps: [
-        { doc: [['місто', { uk: 'Приклад короткого тексту першої новини.', en: 'Sample short text of the first news item.' }],
-                ['парк', { uk: 'Приклад короткого тексту другої новини.', en: 'Sample short text of the second news item.' }],
-                ['школа', { uk: 'Приклад короткого тексту третьої новини.', en: 'Sample short text of the third news item.' }]],
+        { doc: [[{ uk: 'місто', en: 'city' }, { uk: 'Приклад короткого тексту першої новини.', en: 'Sample short text of the first news item.' }],
+                [{ uk: 'парк', en: 'park' }, { uk: 'Приклад короткого тексту другої новини.', en: 'Sample short text of the second news item.' }],
+                [{ uk: 'школа', en: 'school' }, { uk: 'Приклад короткого тексту третьої новини.', en: 'Sample short text of the third news item.' }]],
           t: { uk: 'Текст новин: ключове слово в дужках', en: 'News text: a keyword in brackets' },
           d: { uk: 'Нейтральний приклад: на початку кожної новини в дужках стоїть ключове слово, за яким скрипт підбирає фото.',
                en: 'A neutral example: each news item starts with a keyword in brackets, which the script uses to pick a photo.' } },
@@ -392,11 +400,11 @@
         { uk: 'Підтверджує зіставлення й сам запускає рендер.', en: 'Confirms the matching and starts the render personally.' }
       ],
       result: { uk: 'Десять композицій створено й поставлено в чергу, рендер запускає оператор.',
-                en: 'Ten compositions are created and queued, and the operator starts the render.' },
-      resultNew: { uk: ' MP4 тривалістю 9,4 с — приклад однієї готової новини.', en: ' The 9.4 s MP4 is an example of one finished news item.' } },
+                en: 'Ten compositions are created and queued, and the operator starts the render.' } },
     { id: 'weather', work: 'ae-weather',
       title: { uk: 'Прогноз погоди: таблиця, начитка й черга рендеру', en: 'Weather forecast: spreadsheet, voice-over and render queue' },
       ctx: { uk: 'Телеканал ВІТА · чинне демо 20 с', en: 'Vita TV channel · the existing 20 s demo' },
+      short: { uk: 'Таблиці прогнозу й WAV за датою, аудіомаркери та черга Adobe Media Encoder.', en: 'Forecast spreadsheets and WAV by date, audio markers and the Adobe Media Encoder queue.' },
       manual: { uk: 'Зіставлення таблиць прогнозу (CSV) і WAV-начитки за датою, підготовка аудіомаркерів і передача випусків у чергу Adobe Media Encoder.',
                 en: 'Matching forecast spreadsheets (CSV) and WAV voice-overs by date, preparing audio markers and sending the episodes to the Adobe Media Encoder queue.' },
       steps: [
@@ -447,11 +455,39 @@
       a.map(function (x, i) { var p = [[262, 70], [402, 150], [502, 214]][i]; return '<rect x="' + p[0] + '" y="' + p[1] + '" width="' + (x.length * 7 + 14) + '" height="20" rx="3" fill="#0B1640"/><text x="' + (p[0] + 7) + '" y="' + (p[1] + 14) + '" font-size="11" fill="#fff">' + x + '</text>'; }).join('') +
       '<text x="238" y="308" font-size="11" font-style="italic" fill="#44507E">' + tag + '</text></svg>';
   }
+  // нейтральна схема «текст → фото» для картки «Мікроновини» (без кадрів, логотипів і звуку ВІТА)
+  function casePoster() {
+    var u = lang === 'uk', a = u ? ['(місто) Приклад новини', '(парк) Приклад новини', '(школа) Приклад новини'] : ['(city) Sample news item', '(park) Sample news item', '(school) Sample news item'];
+    var ph = function (x, y) { return '<rect x="' + x + '" y="' + y + '" width="150" height="96" rx="8" fill="#13225E" stroke="#2B3D85"/><circle cx="' + (x + 38) + '" cy="' + (y + 32) + '" r="11" fill="#FFD23F"/><path d="M' + (x + 10) + ' ' + (y + 86) + ' L' + (x + 62) + ' ' + (y + 48) + ' L' + (x + 96) + ' ' + (y + 72) + ' L' + (x + 118) + ' ' + (y + 56) + ' L' + (x + 140) + ' ' + (y + 86) + ' Z" fill="#2B3D85"/>'; };
+    return '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" font-family="Onest,system-ui,sans-serif" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<rect width="640" height="360" fill="#0F1D56"/><rect x="0" y="0" width="10" height="360" fill="#FFD23F"/>' +
+      '<rect x="40" y="52" width="250" height="256" rx="10" fill="#fff"/>' +
+      a.map(function (x, i) { return '<text x="58" y="' + (110 + i * 64) + '" font-size="15" font-weight="700" fill="#0B1640">' + x.split(' ')[0] + '</text><rect x="58" y="' + (122 + i * 64) + '" width="200" height="7" rx="3" fill="#C9CFE6"/><rect x="58" y="' + (136 + i * 64) + '" width="150" height="7" rx="3" fill="#C9CFE6"/>'; }).join('') +
+      '<path d="M306 180 H350 M338 168 L352 180 L338 192" stroke="#FFD23F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      ph(372, 24) + ph(372, 132) + ph(372, 240) + '</svg>';
+  }
   function openShot(src, alt, title) {
     current = null; shareBtn.hidden = true; stage.textContent = '';
     var im = el('img'); im.src = src; im.alt = alt; stage.appendChild(im);
     $('#playerTitle').textContent = title; $('#playerCtx').textContent = alt;
     if (player.showModal) { if (!player.open) player.showModal(); } else player.setAttribute('open', '');
+  }
+  // коротка версія для головної: три картки з посиланням на /automation/
+  function renderCaseCards() {
+    var box = $('#caseCards'); if (!box) return; box.textContent = '';
+    CASES.forEach(function (c, i) {
+      var w = byId(c.work);
+      var a = el('a', 'case-card'); a.href = '/automation/#case-' + c.id;
+      var m = el('span', 'case-card-media');
+      if (w) { var im = el('img'); im.src = base(w) + '/poster.jpg'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; m.appendChild(im); }
+      else m.innerHTML = casePoster();
+      a.appendChild(m);
+      a.appendChild(el('span', 'case-no', '0' + (i + 1)));
+      a.appendChild(el('span', 'case-card-title', L(c.title)));
+      a.appendChild(el('span', 'case-card-short', L(c.short)));
+      a.appendChild(el('span', 'case-card-more', t('case.more') + ' →'));
+      box.appendChild(a);
+    });
   }
   function renderCases() {
     var box = $('#caseList'); if (!box) return; box.textContent = '';
@@ -477,7 +513,9 @@
         pw = el('div', 'case-poster is-neutral');
         pw.appendChild(el('b', null, L(c.neutral.t))); pw.appendChild(el('span', null, L(c.neutral.d)));
       }
-      top.appendChild(pw);
+      var media = el('div', 'case-media'); media.appendChild(pw);
+      if (w && c.posterCaption) media.appendChild(el('p', 'case-caption', L(c.posterCaption)));
+      top.appendChild(media);
       var man = el('div', 'case-manual');
       man.appendChild(el('h4', null, t('case.manual'))); man.appendChild(el('p', null, L(c.manual)));
       top.appendChild(man);
@@ -486,7 +524,7 @@
       var ol = el('ol', 'case-steps'); ol.setAttribute('aria-label', t('case.steps'));
       c.steps.forEach(function (st) {
         var li = el('li', 'case-step'), fig = el('figure');
-        var src = st.img ? 'img/cases/' + st.img + '.webp' : (PREVIEW && st.previewImg) || '';
+        var src = st.img ? ROOT + 'img/cases/' + st.img + '.webp' : (PREVIEW && st.previewImg ? ROOT + st.previewImg : '');
         if (src) {
           var b = el('button', 'shot'); b.type = 'button'; b.title = t('case.zoom');
           var im = el('img'); im.src = src; im.alt = L(st.alt); im.loading = 'lazy'; im.decoding = 'async';
@@ -499,7 +537,7 @@
           fig.appendChild(cm);
         } else {
           var doc = el('div', 'doc-mock'); doc.setAttribute('role', 'img'); doc.setAttribute('aria-label', L(st.t));
-          st.doc.forEach(function (r) { var p = el('p'); p.appendChild(el('b', null, '(' + r[0] + ') ')); p.appendChild(document.createTextNode(L(r[1]))); doc.appendChild(p); });
+          st.doc.forEach(function (r) { var p = el('p'); p.appendChild(el('b', null, '(' + L(r[0]) + ') ')); p.appendChild(document.createTextNode(L(r[1]))); doc.appendChild(p); });
           fig.appendChild(doc);
         }
         var fc = el('figcaption'); fc.appendChild(el('b', null, L(st.t))); fc.appendChild(el('span', null, L(st.d)));
@@ -529,7 +567,7 @@
 
   /* ——— ціни, умови, кроки ——— */
   function renderPrices() {
-    var box = $('#priceGroups'); box.textContent = '';
+    var box = $('#priceGroups'); if (!box) return; box.textContent = '';
     PRICES.forEach(function (g) {
       var d = el('div', 'pg'); d.appendChild(el('h3', null, g[lang]));
       d.appendChild(el('p', null, lang === 'uk' ? g.nuk : g.nen));
@@ -559,29 +597,31 @@
   function setLang(l) {
     lang = T[l] ? l : 'uk';
     document.documentElement.lang = lang;
-    document.title = t('doc.title');
+    document.title = t(document.documentElement.getAttribute('data-title') || 'doc.title');
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = t(e.getAttribute('data-i18n')); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
-    syncReelLabel(); renderFilters(); renderGrid(); renderCases(); renderPrices();
+    syncReelLabel(); renderFilters(); renderGrid(); renderCases(); renderCaseCards(); renderPrices();
     try { localStorage.setItem('ksm-lang', lang); } catch (e) {}
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
 
   /* ——— ролик у шапці ——— */
   var reel = $('#reel'), toggle = $('#reelToggle');
-  function syncReelLabel() { toggle.textContent = t(reel.paused ? 'reel.play' : 'reel.pause'); }
-  toggle.addEventListener('click', function () { if (reel.paused) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); } else reel.pause(); });
-  reel.addEventListener('play', syncReelLabel); reel.addEventListener('pause', syncReelLabel);
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!calm) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
+  function syncReelLabel() { if (reel && toggle) toggle.textContent = t(reel.paused ? 'reel.play' : 'reel.pause'); }
+  if (reel && toggle) {
+    toggle.addEventListener('click', function () { if (reel.paused) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); } else reel.pause(); });
+    reel.addEventListener('play', syncReelLabel); reel.addEventListener('pause', syncReelLabel);
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); }
+  }
 
   /* ——— старт ——— */
   var saved = null; try { saved = localStorage.getItem('ksm-lang'); } catch (e) {}
   var q = /[?&]lang=(uk|en)/.exec(location.search);
   var auto = /^(uk|ru)/i.test(navigator.language || '') ? 'uk' : 'en';
-  $('#year').textContent = new Date().getFullYear();
+  if ($('#year')) $('#year').textContent = new Date().getFullYear();
   setLang((q && q[1]) || saved || auto);
-  guard(reel);
+  if (reel) guard(reel);
 
   // посилання на роботу: /#w=<id> (на нього веде сторінка /w/<id>)
   var wm = /[#&?]w=([\w-]+)/.exec(location.hash + location.search);
@@ -591,5 +631,6 @@
   }
   // посилання на кейс: /#case-douvahy | /#case-mikronews | /#case-weather
   var cm = /^#(case-[\w-]+)$/.exec(location.hash);
-  if (cm && $('#' + cm[1])) $('#' + cm[1]).scrollIntoView();
+  if (cm && !$('#caseList')) location.replace('/automation/' + location.search + location.hash); // старі посилання з головної
+  else if (cm && $('#' + cm[1])) $('#' + cm[1]).scrollIntoView();
 })();

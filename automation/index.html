@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk" data-root="/" data-title="auto.title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автоматизація для телеканалів: три кейси — Ks Motionworks</title>
+<meta name="description" content="Три кейси автоматизації After Effects для телеканалів: «До уваги вінничан», «Мікроновини» і «Погода». Скриншоти, чинні демо, що перевіряє оператор.">
+<meta property="og:title" content="Автоматизація для телеканалів: три кейси — Ks Motionworks">
+<meta property="og:description" content="Мапа відключень, мікроновини й прогноз погоди: що автоматизовано і що перевіряє оператор.">
+<meta property="og:image" content="https://ksmotionworks.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ksmotionworks.com/automation/">
+<meta property="og:site_name" content="Ks Motionworks">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ksmotionworks.com/automation/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B1640">
+<link rel="preload" href="/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/analytics.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Ks Motionworks"><img src="/img/logo-mark.svg" alt="" width="46" height="24">Ks Motionworks</a>
+  <nav class="nav" aria-label="Розділи">
+    <a href="/#works" data-i18n="nav.works">Роботи</a>
+    <a href="/automation/" data-i18n="nav.cases" aria-current="page">Кейси автоматизації</a>
+    <a href="/#prices" data-i18n="nav.prices">Послуги й ціни</a>
+    <a href="/#about" data-i18n="nav.about">Про мене</a>
+    <a href="/#contact" data-i18n="nav.contact">Контакти</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Мова / Language">
+    <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="cases cases-page" id="cases">
+  <div class="section-head">
+    <h1 data-i18n="cases.h2">Автоматизація: три кейси для телеканалів</h1>
+    <p data-i18n="cases.lead">Від підготовлених матеріалів до готового випуску: що автоматизовано, що перевіряє оператор і який результат.</p>
+  </div>
+  <div class="case-list" id="caseList"></div>
+  <div class="cases-cta">
+    <a class="btn btn-main" href="https://t.me/Kira_Nai" target="_blank" rel="noopener" data-i18n="cases.cta">Обговорити автоматизацію вашого випуску</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>© <span id="year">2026</span> Ks Motionworks</span>
+  <span data-i18n="foot.note">Усі роботи на сайті виконані Кирилом Селіверстовим.</span>
+  <span class="foot-links">
+    <a href="/privacy" data-i18n="foot.privacy">Політика конфіденційності</a>
+    <a href="/terms" data-i18n="foot.terms">Умови використання</a>
+  </span>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <form method="dialog"><button class="player-close" data-i18n="player.close">Закрити</button></form>
+  <div class="player-stage" id="playerStage"></div>
+  <div class="player-meta">
+    <h3 id="playerTitle"></h3>
+    <p id="playerCtx"></p>
+    <button type="button" class="player-share" id="playerShare">Поділитися</button>
+  </div>
+</dialog>
+
+<script src="/data/works.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

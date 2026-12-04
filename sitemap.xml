@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ksmotionworks.com/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://ksmotionworks.com/automation/</loc></url>
   <url><loc>https://ksmotionworks.com/privacy</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://ksmotionworks.com/terms</loc><lastmod>2026-11-19</lastmod></url>
 
@@ -62,6 +63,7 @@
   <url><loc>https://ksmotionworks.com/w/ae-sport-table</loc></url>
   <url><loc>https://ksmotionworks.com/w/ae-quote-pipeline</loc></url>
   <url><loc>https://ksmotionworks.com/w/ae-weather</loc></url>
+  <url><loc>https://ksmotionworks.com/w/ae-mikronews</loc></url>
   <url><loc>https://ksmotionworks.com/w/ae-mogrt-extension</loc></url>
   <url><loc>https://ksmotionworks.com/w/ae-mogrt-fix</loc></url>
   <url><loc>https://ksmotionworks.com/w/ae-street-editor</loc></url>

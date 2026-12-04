@@ -218,7 +218,7 @@ html[lang="en"] [data-l="uk"],html[lang="uk"] [data-l="en"]{display:none}
 .case-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"poster head" "poster manual";gap:18px 40px;align-items:start}
 .case-head{grid-area:head}
 .case-manual{grid-area:manual}
-.case-poster{grid-area:poster}
+.case-media{grid-area:poster;min-width:0}
 .case-no{display:block;margin-bottom:8px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--yellow)}
 .case-head h3{font-size:clamp(21px,2.4vw,30px)}
 .case-ctx{margin:8px 0 0;color:var(--mist);font-size:15px}
@@ -259,3 +259,24 @@ html[lang="en"] [data-l="uk"],html[lang="uk"] [data-l="en"]{display:none}
   .case-steps{grid-template-columns:1fr}
   .case-foot{grid-template-columns:1fr;padding:18px}
 }
+
+/* ——— сторінка /automation/ і короткий блок на головній ——— */
+.cases-page{padding-top:clamp(28px,4vw,52px)}
+.cases-page h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.01em}
+.nav a[aria-current="page"]{color:#fff}
+a.tile{text-decoration:none}
+a.tile .tile-media svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.case-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.case-card{display:flex;flex-direction:column;gap:8px;padding:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--ink-2);color:inherit;text-decoration:none}
+.case-card:hover{border-color:var(--mist)}
+.case-card-media{display:block;position:relative;aspect-ratio:16/10;background:#050B24;overflow:hidden}
+.case-card-media img,.case-card-media svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.case-card .case-no{margin:6px 18px 0}
+.case-card-title{margin:0 18px;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.25}
+.case-card-short{margin:0 18px;color:var(--mist);font-size:15px}
+.case-card-more{margin:4px 18px 0;font-weight:600;color:var(--yellow)}
+.case-card:hover .case-card-more{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.case-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.case-cards{grid-template-columns:1fr}}
+
+.case-caption{margin:10px 0 0;color:var(--mist);font-size:14px}
