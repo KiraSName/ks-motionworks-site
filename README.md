@@ -41,3 +41,8 @@
 - **Тести:** `NODE_PATH=$(npm root -g) node tests/analytics.spec.js` (Playwright; `gtag.js` підміняється заглушкою, у Google нічого не надсилається). Запускайте після будь-яких змін `js/analytics.js`.
 - Правила для GA у політиці конфіденційності — розділ 10 у `privacy.html` (UA + EN). Змінюєте поведінку скрипта — оновіть і його.
 - CSP на сайті зараз не задана (немає `_headers`, у `wrangler.jsonc` теж). Якщо додасте, для GA потрібні: `script-src https://www.googletagmanager.com`, `connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`, `img-src https://*.google-analytics.com https://*.googletagmanager.com`. Сторінки `w/*.html` містять інлайн-скрипт перенаправлення (потрібен hash або `'unsafe-inline'`).
+
+## Кейси автоматизації і матеріали, що чекають погодження
+- Розділ `#automation` (index.html) рендериться з `CASES` у `js/site.js`; скриншоти кейсів — `img/cases/` (копії з закритими шляхами).
+- Відео ВІТА, які ще не погоджені, лежать у `media/_pending/<id>/` і не потрапляють ні в Git (`.gitignore`), ні на сайт (`.assetsignore`). Там само оригінал скриншота мапи: `media/_pending/cases/`. У даних `data/works.js` вони мають `"pending": true` або `"preview": {...}`.
+- Локальний перегляд для погодження: відкрити сайт з `?preview=1` (працює лише на localhost). Після погодження перенести файли в `media/<id>/` (скриншот — в `img/cases/`), прибрати `pending`/`preview`, `previewImg` і рядки `media/_pending` з `.assetsignore` та `.gitignore`, запустити `python tools/make_share_pages.py`.

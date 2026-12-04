@@ -210,3 +210,52 @@ html[lang="en"] [data-l="uk"],html[lang="uk"] [data-l="en"]{display:none}
 .ksm-cookie .btn-ghost{background:transparent;color:var(--text)}
 .ksm-cookie .btn-ghost:hover{border-color:var(--mist)}
 @media (max-width:600px){.ksm-cookie-actions{flex:1 1 100%}.ksm-cookie .btn{flex:1;width:auto}}
+
+/* ——— кейси автоматизації ——— */
+.cases{max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(56px,8vw,110px)}
+.case-list{display:grid;gap:clamp(44px,6vw,80px)}
+.case{border-top:3px solid var(--yellow);padding-top:28px}
+.case-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"poster head" "poster manual";gap:18px 40px;align-items:start}
+.case-head{grid-area:head}
+.case-manual{grid-area:manual}
+.case-poster{grid-area:poster}
+.case-no{display:block;margin-bottom:8px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--yellow)}
+.case-head h3{font-size:clamp(21px,2.4vw,30px)}
+.case-ctx{margin:8px 0 0;color:var(--mist);font-size:15px}
+.case-poster{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--ink-2);aspect-ratio:16/9;cursor:pointer;color:inherit;font:inherit}
+.case-poster.is-vertical{aspect-ratio:9/16;max-width:300px;justify-self:start}
+.case-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-play{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);display:grid;place-items:center;padding-left:4px;border-radius:50%;background:rgba(255,210,63,.95);color:var(--ink);font-size:22px}
+.case-poster:hover .case-play{background:#fff}
+.case-poster.is-neutral{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(20px,4vw,48px);cursor:default;background:linear-gradient(135deg,var(--ink-2),#0E1B52);border:1px solid var(--line);border-left:10px solid var(--yellow)}
+.case-poster.is-neutral b{font-family:var(--display);font-size:clamp(24px,3.4vw,40px);line-height:1.1}
+.case-poster.is-neutral span{color:var(--mist)}
+.case-manual h4,.case-check h4,.case-result h4{margin:0 0 8px;font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.case-manual p{margin:0;color:#D6DCF3}
+.case-steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;counter-reset:cs}
+.case-step{counter-increment:cs;min-width:0}
+.case-step figure{margin:0;height:100%;display:flex;flex-direction:column;gap:12px}
+.shot{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#050B24;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:contain}
+.shot:hover{border-color:var(--mist)}
+.comp-mock{aspect-ratio:4/3;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#050B24}
+.comp-mock svg{width:100%;height:auto;display:block}
+.doc-mock{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(14px,2.4vw,26px);border-radius:10px;background:#fff;color:#1A1A1A;font:16px/1.5 "Times New Roman",Georgia,serif}
+.doc-mock p{margin:0;max-width:none}
+.case-step figcaption{display:grid;gap:4px;font-size:15px}
+.case-step figcaption b::before{content:counter(cs);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:var(--yellow);color:var(--ink);font:700 14px var(--display)}
+.case-step figcaption span{padding-left:36px;color:var(--mist)}
+.case-foot{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:28px;padding:22px 26px;border-radius:12px;background:var(--ink-2)}
+.case-check ul{margin:0;padding-left:1.1em}
+.case-check li{margin-bottom:.4em}
+.case-result p{margin:0 0 .8em}
+.case-acts{display:flex;flex-wrap:wrap;gap:8px}
+.case-link{font:600 14px var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;text-align:left}
+.case-link:hover{border-color:var(--mist)}
+.cases-cta{display:flex;justify-content:center;margin-top:clamp(36px,5vw,56px)}
+@media (max-width:720px){
+  .case-top{grid-template-columns:1fr;grid-template-areas:"head" "poster" "manual"}
+  .case-poster.is-vertical{max-width:240px}
+  .case-steps{grid-template-columns:1fr}
+  .case-foot{grid-template-columns:1fr;padding:18px}
+}

@@ -51,6 +51,8 @@ TPL = """<!doctype html>
 
 urls = []
 for w in works:
+    if w.get('pending'):  # чекає погодження: сторінки /w/<id> ще немає
+        continue
     wid = w['id']
     if not re.fullmatch(r'[\w-]+', wid):
         raise SystemExit('bad id: ' + wid)

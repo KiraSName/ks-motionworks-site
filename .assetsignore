@@ -7,3 +7,5 @@ node_modules
 .wrangler
 tools
 tests
+# матеріали, що чекають погодження (локальний перегляд ?preview=1); приберіть рядок після погодження
+media/_pending

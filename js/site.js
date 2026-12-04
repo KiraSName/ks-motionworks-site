@@ -5,7 +5,7 @@
   var T = {
     uk: {
       'doc.title': 'Ks Motionworks — моушн-дизайн, відео та автоматизація After Effects',
-      'nav.works': 'Роботи', 'nav.prices': 'Послуги й ціни', 'nav.about': 'Про мене', 'nav.contact': 'Контакти',
+      'nav.works': 'Роботи', 'nav.cases': 'Кейси автоматизації', 'nav.prices': 'Послуги й ціни', 'nav.about': 'Про мене', 'nav.contact': 'Контакти',
       'hero.h1': 'Графіка для ефіру, реклами та соцмереж. І скрипти, які збирають її за вас.',
       'hero.lead': 'Роблю заставки, інфографіку, анімацію логотипів і рекламні ролики. Автоматизую After Effects, щоб титри, таблиці й мапи оновлювалися з даних, а не вручну.',
       'cta.telegram': 'Написати в Telegram', 'cta.works': 'Дивитися роботи',
@@ -13,18 +13,24 @@
       'reel.pause': 'Пауза', 'reel.play': 'Відтворити',
       'works.h2': 'Роботи', 'works.lead': 'Натисніть на роботу, щоб подивитися її повністю.',
       'cat.all': 'Усі', 'cat.motion': 'Заставки й моушн', 'cat.infographics': 'Інфографіка й карти',
-      'cat.video': 'Відео й реклама', 'cat.creatives': 'Рекламні креативи', 'cat.automation': 'Автоматизація AE', 'cat.experiments': 'AI-експерименти',
+      'cat.video': 'Відео й реклама', 'cat.creatives': 'Рекламні креативи', 'cat.automation': 'Автоматизація AE', 'cat.experiments': 'Експерименти',
+      'cases.h2': 'Автоматизація: три кейси для телеканалів',
+      'cases.lead': 'Від підготовлених матеріалів до готового випуску: що автоматизовано, що перевіряє оператор і який результат.',
+      'case.manual': 'Що автоматизували', 'case.steps': 'Етапи', 'case.check': 'Що перевіряє оператор', 'case.result': 'Результат',
+      'case.watch': 'Дивитися ролик', 'case.zoom': 'Збільшити', 'case.full': 'Повний приклад випуску · 2:31', 'case.tool': 'Пов’язаний інструмент',
+      'cases.cta': 'Обговорити автоматизацію вашого випуску',
       'prices.h2': 'Послуги й ціни',
       'prices.lead': 'Ціни стартові. Точну суму й термін називаю після короткого брифу або перегляду вашого проєкту.',
       'steps.h3': 'Як проходить замовлення',
       'hourly.h3': 'Погодинна робота', 'terms.h3': 'Умови співпраці',
       'cur.note': 'Ціни в доларах — округлений орієнтир, приблизно 45 грн за $1. Точну валюту й суму фіксуємо під час погодження проєкту.',
       'about.h2': 'Про мене',
-      'about.p1': 'Мене звати Кирило Селіверстов, я моушн-дизайнер із Вінниці. Ks Motionworks — це назва, під якою я веду портфоліо й беру замовлення.',
-      'about.p2': 'З 2023 року роблю ефірну графіку для телеканалу «ВІТА»: заставки програм, перебивки, інфографіку до новин, анімовані карти. На фрилансі працюю з бізнесом і клієнтами з Fiverr: корпоративні ролики, реклама, шаблони MOGRT, локалізація відео.',
-      'about.p3': 'Окремий напрям — автоматизація After Effects. Пишу expressions і скрипти, які беруть дані з таблиці й самі збирають титри, спортивні результати, прогноз погоди чи мапу з адресами. Те, що в ефірі повторюється щодня, не має робитися руками.',
-      'about.p4': 'У роботі використовую MCP-підключення: AI-асистент напряму керує After Effects і Premiere Pro. Це помітно пришвидшує виробництво, а ви отримуєте повністю керований проєкт After Effects: з контролерами, зрозумілою структурою шарів і можливістю швидко змінити текст, кольори чи дані.',
-      'facts.tools': 'Інструменти', 'facts.langs': 'Мови роботи', 'facts.langs.v': 'Українська, англійська письмово',
+      'about.p1': 'Я Кирило Селіверстов, моушн-дизайнер телеканалу ВІТА у Вінниці. Створюю ефірну графіку, інфографіку й карти. Для задач, які редакція повторює щодня, розробляю шаблони та скрипти: вони збирають прогноз, титри або мапу з підготовлених матеріалів, а команда перевіряє результат перед ефіром.',
+      'about.since': 'З 2023 року працюю моушн-дизайнером на телеканалі ВІТА.',
+      'about.help': 'Допомагаю телеканалам і продакшнам автоматизувати повторювану графіку й можу почати з одного випуску в їхньому оформленні.',
+      'about.free': 'Окремо від роботи на каналі беру фриланс-замовлення, зокрема через Fiverr: корпоративні ролики, реклама, шаблони MOGRT, локалізація відео.',
+      'about.p2': 'Під брендом KS Motionworks розробляю автоматизацію під процеси телеканалів і продакшнів. У власній роботі впроваджую інтеграції через MCP для роботи з After Effects і Premiere Pro та тестую нові інструменти для відеовиробництва.',
+      'facts.tools': 'Інструменти', 'facts.tools.v': 'After Effects, Premiere Pro, Illustrator, Photoshop, Blender, Cinema 4D, JSX / ExtendScript, MCP. Тестую HyperFrames: процедурна анімація й експорт з прозорістю', 'facts.langs': 'Мови роботи', 'facts.langs.v': 'Українська, англійська письмово',
       'facts.where': 'Де працюю', 'facts.where.v': 'Вінниця, віддалено з будь-яким містом і країною',
       'contact.h2': 'Розкажіть, що потрібно зробити',
       'contact.lead': 'Напишіть кілька речень про задачу, хронометраж і термін. Відповім з оцінкою вартості.',
@@ -35,7 +41,7 @@
     },
     en: {
       'doc.title': 'Ks Motionworks — motion design, video and After Effects automation',
-      'nav.works': 'Work', 'nav.prices': 'Services & prices', 'nav.about': 'About', 'nav.contact': 'Contact',
+      'nav.works': 'Work', 'nav.cases': 'Automation cases', 'nav.prices': 'Services & prices', 'nav.about': 'About', 'nav.contact': 'Contact',
       'hero.h1': 'Graphics for broadcast, ads and social. And scripts that build them for you.',
       'hero.lead': 'I make openers, infographics, logo animations and ad videos. I automate After Effects so titles, tables and maps update from data instead of by hand.',
       'cta.telegram': 'Message me on Telegram', 'cta.works': 'See the work',
@@ -43,18 +49,24 @@
       'reel.pause': 'Pause', 'reel.play': 'Play',
       'works.h2': 'Work', 'works.lead': 'Click a piece to see it in full.',
       'cat.all': 'All', 'cat.motion': 'Openers & motion', 'cat.infographics': 'Infographics & maps',
-      'cat.video': 'Video & ads', 'cat.creatives': 'Ad creatives', 'cat.automation': 'AE automation', 'cat.experiments': 'AI experiments',
+      'cat.video': 'Video & ads', 'cat.creatives': 'Ad creatives', 'cat.automation': 'AE automation', 'cat.experiments': 'Experiments',
+      'cases.h2': 'Automation: three cases for TV channels',
+      'cases.lead': 'From prepared materials to a finished episode: what was automated, what the operator checks and the result.',
+      'case.manual': 'What was automated', 'case.steps': 'Stages', 'case.check': 'What the operator checks', 'case.result': 'Result',
+      'case.watch': 'Watch the video', 'case.zoom': 'Enlarge', 'case.full': 'Full example episode · 2:31', 'case.tool': 'Linked tool',
+      'cases.cta': 'Discuss automating your broadcast',
       'prices.h2': 'Services & prices',
       'prices.lead': 'These are starting prices. I give an exact quote and deadline after a short brief or a look at your project.',
       'steps.h3': 'How an order goes',
       'hourly.h3': 'Hourly work', 'terms.h3': 'Terms',
       'cur.note': 'Prices in hryvnias are the base; dollar prices are a rounded guide at about 45 UAH per $1. The exact currency and amount are fixed when we agree on the project.',
       'about.h2': 'About me',
-      'about.p1': 'I’m Kyrylo Seliverstov, a motion designer based in Vinnytsia, Ukraine. Ks Motionworks is the name I run my portfolio and take orders under.',
-      'about.p2': 'Since 2023 I’ve been making broadcast graphics for the Vita TV channel: show openers, bumpers, news infographics and animated maps. As a freelancer I work with businesses and Fiverr clients on corporate videos, ads, MOGRT templates and video localization.',
-      'about.p3': 'A separate line of work is After Effects automation. I write expressions and scripts that take data from a spreadsheet and build titles, sports results, a weather forecast or an address map on their own. What repeats on air every day shouldn’t be done by hand.',
-      'about.p4': 'I work with MCP connections, where an AI assistant drives After Effects and Premiere Pro directly. It speeds up production noticeably, and you receive a fully controllable After Effects project: with controllers, a clear layer structure and quick changes to text, colours or data.',
-      'facts.tools': 'Tools', 'facts.langs': 'Working languages', 'facts.langs.v': 'Ukrainian, written English',
+      'about.p1': 'I’m Kyrylo Seliverstov, a motion designer at the Vita TV channel in Vinnytsia. I create broadcast graphics, infographics and maps. For tasks the newsroom repeats every day, I build templates and scripts that put together a forecast, titles or a map from prepared materials, and the team checks the result before air.',
+      'about.since': 'Since 2023 I’ve been working as a motion designer at the Vita TV channel.',
+      'about.help': 'I help TV channels and production companies automate repetitive graphics, and I can start with a single episode in their own look.',
+      'about.free': 'Separately from my work at the channel, I take freelance orders, including through Fiverr: corporate videos, ads, MOGRT templates and video localization.',
+      'about.p2': 'Under the KS Motionworks brand I develop automation for the processes of TV channels and production companies. In my own work I implement MCP integrations for working with After Effects and Premiere Pro, and I test new tools for video production.',
+      'facts.tools': 'Tools', 'facts.tools.v': 'After Effects, Premiere Pro, Illustrator, Photoshop, Blender, Cinema 4D, JSX / ExtendScript, MCP. Testing HyperFrames: procedural animation and export with transparency', 'facts.langs': 'Working languages', 'facts.langs.v': 'Ukrainian, written English',
       'facts.where': 'Where I work', 'facts.where.v': 'Vinnytsia, Ukraine. Remote with any city or country',
       'contact.h2': 'Tell me what you need made',
       'contact.lead': 'Send a few sentences about the task, the running time and the deadline. I’ll reply with a quote.',
@@ -180,6 +192,14 @@
 
   var lang = 'uk', cat = 'all';
   var $ = function (s) { return document.querySelector(s); };
+  // ?preview=1 — локальний перегляд матеріалів, що чекають погодження (media/_pending/..., див. README)
+  var PREVIEW = /[?&]preview=1(&|$)/.test(location.search) && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  function base(x) { return x.dir || 'media/' + x.id; }
+  function eff(w) { return PREVIEW && w.preview ? Object.assign({}, w, w.preview) : w; }
+  function shown() { return WORKS.filter(function (w) { return !w.pending || PREVIEW; }).map(eff); }
+  function byId(id) { return shown().filter(function (w) { return w.id === id; })[0]; }
+  function L(o) { return typeof o === 'string' ? o : (o && (o[lang] || o.uk)) || ''; }
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   function t(k) { return (T[lang] && T[lang][k]) || T.uk[k] || k; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function money(uah, usd, suf) {
@@ -204,7 +224,8 @@
   function renderFilters() {
     var box = $('#filters'); box.textContent = '';
     CATS.forEach(function (c) {
-      var n = c === 'all' ? WORKS.length : WORKS.filter(function (w) { return w.cat === c; }).length;
+      var all = shown();
+      var n = c === 'all' ? all.length : all.filter(function (w) { return w.cat === c; }).length;
       if (!n) return;
       var b = el('button', null, t('cat.' + c)); b.type = 'button';
       b.setAttribute('aria-pressed', String(c === cat));
@@ -215,11 +236,11 @@
   }
   function renderGrid() {
     var grid = $('#grid'); grid.textContent = '';
-    WORKS.filter(function (w) { return cat === 'all' || w.cat === cat; }).forEach(function (w) {
+    shown().filter(function (w) { return cat === 'all' || w.cat === cat; }).forEach(function (w) {
       var isImg = w.type === 'image';
       var b = el('button', 'tile' + (w.square ? ' is-square' : w.vertical ? ' is-vertical' : '')); b.type = 'button';
       var m = el('span', 'tile-media');
-      var img = el('img'); img.src = 'media/' + w.id + (isImg ? '/poster.webp' : '/poster.jpg'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      var img = el('img'); img.src = base(w) + (isImg ? '/poster.webp' : '/poster.jpg'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
       m.appendChild(img);
       if (!isImg) m.appendChild(el('span', 'tile-dur', dur(w.dur)));
       b.appendChild(m);
@@ -228,7 +249,7 @@
       var pv = null;
       b.addEventListener('pointerenter', function (e) {
         if (isImg || e.pointerType !== 'mouse' || pv) return;
-        pv = guard(el('video')); pv.muted = true; pv.loop = true; pv.playsInline = true; pv.src = 'media/' + w.id + '/preview.mp4';
+        pv = guard(el('video')); pv.muted = true; pv.loop = true; pv.playsInline = true; pv.src = base(w) + '/preview.mp4';
         m.insertBefore(pv, m.lastChild); var p = pv.play(); if (p && p.catch) p.catch(function () {});
       });
       b.addEventListener('pointerleave', function () { if (pv) { pv.remove(); pv = null; } });
@@ -239,33 +260,37 @@
 
   /* ——— плеєр ——— */
   var player = $('#player'), stage = $('#playerStage'), shareBtn = $('#playerShare'), current = null;
-  function openPlayer(w) {
-    current = w;
+  // opts.autoplay === false — без автозапуску (кейси на телефоні); opts.format — id формату, з якого почати
+  function openPlayer(w, opts) {
+    opts = opts || {};
+    var auto = opts.autoplay !== false;
+    var fmts = (w.formats || []).filter(function (f) { return !f.pending || PREVIEW; });
+    current = w; shareBtn.hidden = false;
     stage.textContent = '';
     if (w.type === 'image') {
-      var im = el('img'); im.src = 'media/' + w.id + '/image.webp'; im.alt = w.title[lang] || w.title.uk;
+      var im = el('img'); im.src = base(w) + '/image.webp'; im.alt = w.title[lang] || w.title.uk;
       stage.appendChild(im);
-    } else if (w.formats && w.formats.length > 1) {
+    } else if (fmts.length > 1) {
       // одна робота в кількох форматах (16:9 / 9:16): перемикач над відео
       var sw = el('div', 'player-formats'); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', t('player.format'));
       var box = el('div', 'player-video');
       var show = function (f) {
         box.textContent = '';
-        var fv = guard(el('video')); fv.controls = true; fv.playsInline = true; fv.autoplay = true;
-        fv.poster = 'media/' + f.id + '/poster.jpg'; fv.src = 'media/' + f.id + '/full.mp4';
+        var fv = guard(el('video')); fv.controls = true; fv.playsInline = true; fv.autoplay = auto; fv.preload = 'metadata';
+        fv.poster = base(f) + '/poster.jpg'; fv.src = base(f) + '/full.mp4';
         box.appendChild(fv);
         Array.prototype.forEach.call(sw.children, function (x) { x.setAttribute('aria-pressed', String(x.dataset.id === f.id)); });
       };
-      w.formats.forEach(function (f) {
-        var fb = el('button', null, f.label); fb.type = 'button'; fb.dataset.id = f.id;
+      fmts.forEach(function (f) {
+        var fb = el('button', null, L(f.label)); fb.type = 'button'; fb.dataset.id = f.id;
         fb.addEventListener('click', function () { show(f); });
         sw.appendChild(fb);
       });
       stage.appendChild(sw); stage.appendChild(box);
-      show(w.formats[0]);
+      show(fmts.filter(function (f) { return f.id === opts.format; })[0] || fmts[0]);
     } else {
-      var v = guard(el('video')); v.controls = true; v.playsInline = true; v.autoplay = true;
-      v.poster = 'media/' + w.id + '/poster.jpg'; v.src = 'media/' + w.id + '/full.mp4';
+      var v = guard(el('video')); v.controls = true; v.playsInline = true; v.autoplay = auto; v.preload = 'metadata';
+      v.poster = base(w) + '/poster.jpg'; v.src = base(w) + '/full.mp4';
       stage.appendChild(v);
     }
     $('#playerTitle').textContent = w.title[lang] || w.title.uk;
@@ -297,7 +322,6 @@
       shareBtn.textContent = t('player.copied');
       setTimeout(function () { shareBtn.textContent = t('player.share'); }, 2200);
     };
-    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     if (navigator.share && coarse) {
       navigator.share({ title: title + ' — Ks Motionworks', url: url }).catch(function () {});
     } else {
@@ -305,6 +329,203 @@
     }
   });
   player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
+
+  /* ——— кейси автоматизації ———
+     Постер і ролик беруться з роботи за id (data/works.js), скриншоти — з img/cases/.
+     Матеріали, що чекають погодження (pending), у відкритому доступі замінює нейтральна картка;
+     локально їх видно з ?preview=1. */
+  var CASES = [
+    { id: 'douvahy', work: 'ae-douvagy-map',
+      title: { uk: '«До уваги вінничан»: мапа й інформаційні блоки з DOCX і WAV', en: '“Do Uvahy Vinnychan”: a map and info blocks from DOCX and WAV' },
+      ctx: { uk: 'Телеканал ВІТА', en: 'Vita TV channel' },
+      ctxNew: { uk: ' · ролик близько 59 с', en: ' · video of about 59 s' },
+      manual: { uk: 'Складання мапи з адресами та інформаційних блоків із документа DOCX і затвердженої WAV-начитки, а також підготовка таймінгів за маркерами начитки.',
+                en: 'Building the map with addresses and the information blocks from a DOCX and the approved WAV voice-over, plus preparing timings from the voice-over markers.' },
+      steps: [
+        { img: 'douvahy-1-panel', w: 699, h: 1015,
+          t: { uk: 'DOCX з адресами й затверджена WAV-начитка', en: 'DOCX with addresses and the approved WAV voice-over' },
+          d: { uk: 'У панелі в After Effects обирають папку проєкту, документ DOCX і WAV-начитку. Окремий прапорець вмикає розпізнавання мовлення для підготовки таймінгів.',
+               en: 'In the After Effects panel the operator picks the project folder, the DOCX and the WAV voice-over. A separate checkbox turns on speech recognition to prepare timings.' },
+          alt: { uk: 'Панель After Effects: вибір папки проєкту, документа DOCX і WAV-начитки', en: 'After Effects panel: choosing the project folder, the DOCX and the WAV voice-over' } },
+        { mock: 'comp', previewImg: 'media/_pending/cases/douvahy-2-comp.webp',
+          t: { uk: 'Складання мапи та інформаційних блоків', en: 'Building the map and information blocks' },
+          d: { uk: 'Скрипт створює в After Effects мапу з позначеними адресами та інформаційні картки. Камера й блоки керуються маркерами на доріжці начитки.',
+               en: 'The script builds a map with marked addresses and information cards in After Effects. The camera and the blocks are driven by markers on the voice-over track.' },
+          alt: { uk: 'Схематичний нейтральний приклад: інформаційна картка й мапа з позначеними адресами', en: 'A schematic, neutral example: an information card and a map with marked addresses' } }
+      ],
+      check: [
+        { uk: 'Чи збігаються адреси на мапі й у картках з документом DOCX.', en: 'Whether the addresses on the map and in the cards match the DOCX.' },
+        { uk: 'Адреси, для яких скрипт не знайшов однозначного контуру будинку.', en: 'Addresses for which the script found no unambiguous building outline.' },
+        { uk: 'Таймінги маркерів начитки, які скрипт позначив для ручної перевірки.', en: 'Voice-over marker timings that the script flagged for a manual check.' }
+      ],
+      result: { uk: 'Готовий ролик: мапа й інформаційні блоки зібрані з підготовлених матеріалів, адреси й таймінги перевіряє оператор. Редактор адрес лишається окремим пов’язаним інструментом.',
+                en: 'A finished video: the map and information blocks are assembled from prepared materials, and the operator checks addresses and timings. The address editor stays a separate, linked tool.' },
+      tool: { work: 'ae-street-editor', label: { uk: 'Редактор вулиць і будинків', en: 'Street and building editor' } } },
+    { id: 'mikronews', work: 'ae-mikronews',
+      neutral: { t: { uk: 'Мікроновини', en: 'Micronews' }, d: { uk: 'Текст + фото → композиції в After Effects', en: 'Script + photos → After Effects comps' } },
+      title: { uk: '«Мікроновини»: композиції з тексту й фото', en: '“Micronews”: compositions from a script and photos' },
+      ctx: { uk: 'Телеканал ВІТА', en: 'Vita TV channel' },
+      ctxNew: { uk: ' · MP4 9,4 с — приклад однієї готової новини', en: ' · 9.4 s MP4 as an example of one finished news item' },
+      manual: { uk: 'Створення композицій із тексту новин і фото: скрипт зіставляє ключові слова із зображеннями й ставить композиції в чергу рендеру.',
+                en: 'Creating compositions from the news text and photos: the script matches keywords to images and puts the compositions in the render queue.' },
+      steps: [
+        { doc: [['місто', { uk: 'Приклад короткого тексту першої новини.', en: 'Sample short text of the first news item.' }],
+                ['парк', { uk: 'Приклад короткого тексту другої новини.', en: 'Sample short text of the second news item.' }],
+                ['школа', { uk: 'Приклад короткого тексту третьої новини.', en: 'Sample short text of the third news item.' }]],
+          t: { uk: 'Текст новин: ключове слово в дужках', en: 'News text: a keyword in brackets' },
+          d: { uk: 'Нейтральний приклад: на початку кожної новини в дужках стоїть ключове слово, за яким скрипт підбирає фото.',
+               en: 'A neutral example: each news item starts with a keyword in brackets, which the script uses to pick a photo.' } },
+        { img: 'mikronews-2-mapping', w: 438, h: 590,
+          t: { uk: 'Діалог зіставлення зображень', en: 'Image matching dialog' },
+          d: { uk: 'Скрипт показує, яке фото підібрано до кожної новини, позначає схожі збіги й попереджає про фото без новини.',
+               en: 'The script shows which photo was matched to each news item, marks close matches and warns about a photo with no news item.' },
+          alt: { uk: 'Діалог After Effects: десять пар «ключове слово → зображення» і запит «Продовжити?»', en: 'After Effects dialog: ten “keyword → image” pairs and a “Continue?” prompt' } },
+        { img: 'mikronews-3-summary', w: 566, h: 374,
+          t: { uk: 'Підсумок: композиції в черзі', en: 'Summary: compositions in the queue' },
+          d: { uk: 'Створено 10 композицій, усі 10 у черзі рендеру. Сам рендер скрипт не запускає.',
+               en: '10 compositions created, all 10 in the render queue. The script does not start the render itself.' },
+          alt: { uk: 'Повідомлення After Effects: створено 10 композицій, у черзі рендеру 10, рендер не запущено', en: 'After Effects message: 10 compositions created, 10 in the render queue, render not started' } }
+      ],
+      check: [
+        { uk: 'Чи кожне фото відповідає своїй новині, зокрема збіги з позначкою «схоже».', en: 'Whether every photo fits its news item, including matches marked “similar”.' },
+        { uk: 'Застереження про фото без новини.', en: 'The warning about a photo with no news item.' },
+        { uk: 'Підтверджує зіставлення й сам запускає рендер.', en: 'Confirms the matching and starts the render personally.' }
+      ],
+      result: { uk: 'Десять композицій створено й поставлено в чергу, рендер запускає оператор.',
+                en: 'Ten compositions are created and queued, and the operator starts the render.' },
+      resultNew: { uk: ' MP4 тривалістю 9,4 с — приклад однієї готової новини.', en: ' The 9.4 s MP4 is an example of one finished news item.' } },
+    { id: 'weather', work: 'ae-weather',
+      title: { uk: 'Прогноз погоди: таблиця, начитка й черга рендеру', en: 'Weather forecast: spreadsheet, voice-over and render queue' },
+      ctx: { uk: 'Телеканал ВІТА · чинне демо 20 с', en: 'Vita TV channel · the existing 20 s demo' },
+      manual: { uk: 'Зіставлення таблиць прогнозу (CSV) і WAV-начитки за датою, підготовка аудіомаркерів і передача випусків у чергу Adobe Media Encoder.',
+                en: 'Matching forecast spreadsheets (CSV) and WAV voice-overs by date, preparing audio markers and sending the episodes to the Adobe Media Encoder queue.' },
+      steps: [
+        { img: 'pogoda-1-table', w: 1492, h: 607,
+          t: { uk: 'Таблиця прогнозу', en: 'Forecast spreadsheet' },
+          d: { uk: 'Регіони, температури, іконки погоди та дата випуску в одній таблиці.', en: 'Regions, temperatures, weather icons and the episode date in one spreadsheet.' },
+          alt: { uk: 'Таблиця: регіони, температури, іконки погоди, місяць і день', en: 'Spreadsheet: regions, temperatures, weather icons, month and day' } },
+        { img: 'pogoda-2-panel', w: 653, h: 578,
+          t: { uk: 'Зіставлення CSV і WAV за датою', en: 'Matching CSV and WAV by date' },
+          d: { uk: 'Панель у After Effects зіставляє CSV і WAV за датою та готує аудіомаркери. Пари видно до запуску.',
+               en: 'The After Effects panel matches CSV and WAV files by date and prepares the audio markers. The pairs are visible before the run.' },
+          alt: { uk: 'Панель пакетної автоматизації: списки CSV і WAV та три пари за датами', en: 'Batch automation panel: CSV and WAV lists and three date pairs' } },
+        { img: 'pogoda-3-ame', w: 950, h: 310,
+          t: { uk: 'Черга Adobe Media Encoder', en: 'Adobe Media Encoder queue' },
+          d: { uk: 'Три випуски передано в Adobe Media Encoder; усі три в черзі мають статус Done.', en: 'Three episodes were sent to Adobe Media Encoder; all three show the Done status in the queue.' },
+          alt: { uk: 'Черга Adobe Media Encoder: три випуски зі статусом Done', en: 'Adobe Media Encoder queue: three episodes with the Done status' } }
+      ],
+      check: [
+        { uk: 'Чи правильно зіставлено дати CSV і WAV у списку пар.', en: 'Whether the CSV and WAV dates are matched correctly in the pair list.' },
+        { uk: 'Дані в таблиці: регіони, температури, іконки.', en: 'The data in the spreadsheet: regions, temperatures, icons.' },
+        { uk: 'Готові випуски перед ефіром.', en: 'The finished episodes before air.' }
+      ],
+      result: { uk: 'Три випуски зі статусом Done в черзі Adobe Media Encoder. Чинне 20-секундне демо збережено.',
+                en: 'Three episodes with the Done status in the Adobe Media Encoder queue. The existing 20 s demo is kept.' },
+      fullFormat: 'ae-weather-full' }
+  ];
+
+  // нейтральна схема замість скриншота композиції: вигадані адреси, жодних кадрів і даних ВІТА
+  function compMock() {
+    var u = lang === 'uk';
+    var a = u ? ['вул. Приклад, 1', 'вул. Зразкова, 2', 'вул. Тестова, 3'] : ['Sample St, 1', 'Example St, 2', 'Test St, 3'];
+    var head = u ? 'ІНФОРМАЦІЙНА КАРТКА' : 'INFORMATION CARD', foot = u ? 'Довідкова інформація' : 'Reference info', tag = u ? 'Схематичний приклад' : 'Schematic example';
+    return '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" font-family="Onest,system-ui,sans-serif">' +
+      '<rect width="640" height="360" fill="#0B1640"/>' +
+      '<rect x="22" y="22" width="188" height="296" rx="10" fill="#13225E" stroke="#2B3D85"/>' +
+      '<rect x="22" y="22" width="188" height="6" rx="3" fill="#FFD23F"/>' +
+      '<text x="38" y="58" font-size="13" font-weight="700" fill="#FFD23F">' + head + '</text>' +
+      '<rect x="36" y="74" width="160" height="116" rx="6" fill="#F1F3FA"/>' +
+      a.map(function (x, i) { return '<text x="46" y="' + (100 + i * 26) + '" font-size="13" fill="#0B1640">' + x + '</text>'; }).join('') +
+      '<rect x="36" y="204" width="160" height="96" rx="6" fill="#0B1640" stroke="#2B3D85"/>' +
+      '<text x="46" y="230" font-size="12" fill="#AEB9E0">' + foot + '</text>' +
+      '<text x="46" y="262" font-size="18" font-weight="700" fill="#fff">00-00</text>' +
+      '<rect x="226" y="22" width="392" height="296" rx="10" fill="#E6EBDD"/>' +
+      '<path d="M226 250 C300 200 340 260 410 190 S520 120 618 150" fill="none" stroke="#9CC3D9" stroke-width="16" stroke-linecap="round"/>' +
+      '<g stroke="#fff" stroke-width="5" fill="none"><path d="M250 60 L600 300"/><path d="M226 150 L618 120"/><path d="M420 22 L470 318"/></g>' +
+      '<g stroke="#C9CFBF" stroke-width="2"><path d="M226 100 H618 M226 200 H618 M226 280 H618 M330 22 V318 M530 22 V318"/></g>' +
+      '<g fill="none" stroke="#D33" stroke-width="2" stroke-dasharray="4 3"><rect x="300" y="86" width="26" height="26"/><rect x="440" y="168" width="26" height="26"/><rect x="540" y="232" width="26" height="26"/></g>' +
+      a.map(function (x, i) { var p = [[262, 70], [402, 150], [502, 214]][i]; return '<rect x="' + p[0] + '" y="' + p[1] + '" width="' + (x.length * 7 + 14) + '" height="20" rx="3" fill="#0B1640"/><text x="' + (p[0] + 7) + '" y="' + (p[1] + 14) + '" font-size="11" fill="#fff">' + x + '</text>'; }).join('') +
+      '<text x="238" y="308" font-size="11" font-style="italic" fill="#44507E">' + tag + '</text></svg>';
+  }
+  function openShot(src, alt, title) {
+    current = null; shareBtn.hidden = true; stage.textContent = '';
+    var im = el('img'); im.src = src; im.alt = alt; stage.appendChild(im);
+    $('#playerTitle').textContent = title; $('#playerCtx').textContent = alt;
+    if (player.showModal) { if (!player.open) player.showModal(); } else player.setAttribute('open', '');
+  }
+  function renderCases() {
+    var box = $('#caseList'); if (!box) return; box.textContent = '';
+    CASES.forEach(function (c, i) {
+      var w = byId(c.work), title = L(c.title);
+      var art = el('article', 'case'); art.id = 'case-' + c.id;
+      var top = el('div', 'case-top');
+      var head = el('div', 'case-head');
+      head.appendChild(el('span', 'case-no', '0' + (i + 1)));
+      head.appendChild(el('h3', null, title));
+      head.appendChild(el('p', 'case-ctx', L(c.ctx) + (PREVIEW && c.ctxNew ? L(c.ctxNew) : '')));
+      top.appendChild(head);
+      // постер і фінальний ролик
+      var pw;
+      if (w) {
+        pw = el('button', 'case-poster' + (w.vertical ? ' is-vertical' : '')); pw.type = 'button';
+        pw.setAttribute('aria-label', t('case.watch') + ': ' + title);
+        var pi = el('img'); pi.src = base(w) + '/poster.jpg'; pi.alt = ''; pi.loading = 'lazy'; pi.decoding = 'async';
+        pw.appendChild(pi); pw.appendChild(el('span', 'case-play', '▶'));
+        pw.appendChild(el('span', 'tile-dur', dur(w.dur)));
+        pw.addEventListener('click', function () { openPlayer(w, { autoplay: !coarse }); });
+      } else {
+        pw = el('div', 'case-poster is-neutral');
+        pw.appendChild(el('b', null, L(c.neutral.t))); pw.appendChild(el('span', null, L(c.neutral.d)));
+      }
+      top.appendChild(pw);
+      var man = el('div', 'case-manual');
+      man.appendChild(el('h4', null, t('case.manual'))); man.appendChild(el('p', null, L(c.manual)));
+      top.appendChild(man);
+      art.appendChild(top);
+      // етапи
+      var ol = el('ol', 'case-steps'); ol.setAttribute('aria-label', t('case.steps'));
+      c.steps.forEach(function (st) {
+        var li = el('li', 'case-step'), fig = el('figure');
+        var src = st.img ? 'img/cases/' + st.img + '.webp' : (PREVIEW && st.previewImg) || '';
+        if (src) {
+          var b = el('button', 'shot'); b.type = 'button'; b.title = t('case.zoom');
+          var im = el('img'); im.src = src; im.alt = L(st.alt); im.loading = 'lazy'; im.decoding = 'async';
+          if (st.w) { im.width = st.w; im.height = st.h; }
+          b.appendChild(im); b.addEventListener('click', function () { openShot(im.src, L(st.alt), L(st.t)); });
+          fig.appendChild(b);
+        } else if (st.mock) {
+          var cm = el('div', 'comp-mock'); cm.setAttribute('role', 'img'); cm.setAttribute('aria-label', L(st.alt));
+          cm.innerHTML = compMock(); // власна статична розмітка, без зовнішніх даних
+          fig.appendChild(cm);
+        } else {
+          var doc = el('div', 'doc-mock'); doc.setAttribute('role', 'img'); doc.setAttribute('aria-label', L(st.t));
+          st.doc.forEach(function (r) { var p = el('p'); p.appendChild(el('b', null, '(' + r[0] + ') ')); p.appendChild(document.createTextNode(L(r[1]))); doc.appendChild(p); });
+          fig.appendChild(doc);
+        }
+        var fc = el('figcaption'); fc.appendChild(el('b', null, L(st.t))); fc.appendChild(el('span', null, L(st.d)));
+        fig.appendChild(fc); li.appendChild(fig); ol.appendChild(li);
+      });
+      art.appendChild(ol);
+      // що перевіряє оператор + результат
+      var foot = el('div', 'case-foot');
+      var ck = el('div', 'case-check'); ck.appendChild(el('h4', null, t('case.check')));
+      var ul = el('ul'); c.check.forEach(function (x) { ul.appendChild(el('li', null, L(x))); }); ck.appendChild(ul);
+      var rs = el('div', 'case-result'); rs.appendChild(el('h4', null, t('case.result'))); rs.appendChild(el('p', null, L(c.result) + (PREVIEW && c.resultNew ? L(c.resultNew) : '')));
+      var acts = el('div', 'case-acts');
+      var tw = c.tool && byId(c.tool.work);
+      if (tw) {
+        var tb = el('button', 'case-link', t('case.tool') + ': ' + L(c.tool.label) + ' →'); tb.type = 'button';
+        tb.addEventListener('click', function () { openPlayer(tw, { autoplay: !coarse }); }); acts.appendChild(tb);
+      }
+      if (w && c.fullFormat && (w.formats || []).some(function (f) { return f.id === c.fullFormat; }) && PREVIEW) {
+        var fb = el('button', 'case-link', t('case.full') + ' →'); fb.type = 'button';
+        fb.addEventListener('click', function () { openPlayer(w, { format: c.fullFormat, autoplay: !coarse }); }); acts.appendChild(fb);
+      }
+      if (acts.childNodes.length) rs.appendChild(acts);
+      foot.appendChild(ck); foot.appendChild(rs); art.appendChild(foot);
+      box.appendChild(art);
+    });
+  }
 
   /* ——— ціни, умови, кроки ——— */
   function renderPrices() {
@@ -341,7 +562,7 @@
     document.title = t('doc.title');
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = t(e.getAttribute('data-i18n')); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
-    syncReelLabel(); renderFilters(); renderGrid(); renderPrices();
+    syncReelLabel(); renderFilters(); renderGrid(); renderCases(); renderPrices();
     try { localStorage.setItem('ksm-lang', lang); } catch (e) {}
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
@@ -365,7 +586,10 @@
   // посилання на роботу: /#w=<id> (на нього веде сторінка /w/<id>)
   var wm = /[#&?]w=([\w-]+)/.exec(location.hash + location.search);
   if (wm) {
-    var wk = WORKS.filter(function (w) { return w.id === wm[1]; })[0];
+    var wk = byId(wm[1]);
     if (wk) { var ws = $('#works'); if (ws) ws.scrollIntoView(); openPlayer(wk); }
   }
+  // посилання на кейс: /#case-douvahy | /#case-mikronews | /#case-weather
+  var cm = /^#(case-[\w-]+)$/.exec(location.hash);
+  if (cm && $('#' + cm[1])) $('#' + cm[1]).scrollIntoView();
 })();
