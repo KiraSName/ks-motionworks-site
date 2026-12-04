@@ -36,7 +36,7 @@
       'facts.where': 'Де працюю', 'facts.where.v': 'Вінниця, віддалено з будь-яким містом і країною',
       'contact.h2': 'Розкажіть, що потрібно зробити',
       'contact.lead': 'Напишіть кілька речень про задачу, хронометраж і термін. Відповім з оцінкою вартості.',
-      'links.tg': 'Telegram-канал із роботами', 'links.yt': 'Showreel на YouTube', 'links.ytch': 'YouTube-канал',
+      'links.tg': 'Telegram-канал', 'links.tggroup': 'Telegram-група з роботами', 'links.yt': 'Showreel на YouTube', 'links.ytch': 'YouTube-канал',
       'foot.note': 'Усі роботи на сайті виконані Кирилом Селіверстовим.',
       'foot.privacy': 'Політика конфіденційності', 'foot.terms': 'Умови використання',
       'player.close': 'Закрити', 'player.format': 'Формат', 'player.share': 'Поділитися', 'player.copied': 'Посилання скопійовано', 'sec': 'с', 'min': 'хв'
@@ -74,7 +74,7 @@
       'facts.where': 'Where I work', 'facts.where.v': 'Vinnytsia, Ukraine. Remote with any city or country',
       'contact.h2': 'Tell me what you need made',
       'contact.lead': 'Send a few sentences about the task, the running time and the deadline. I’ll reply with a quote.',
-      'links.tg': 'Telegram channel with work', 'links.yt': 'Showreel on YouTube', 'links.ytch': 'YouTube channel',
+      'links.tg': 'Telegram channel', 'links.tggroup': 'Telegram group with work', 'links.yt': 'Showreel on YouTube', 'links.ytch': 'YouTube channel',
       'foot.note': 'All work on this site was made by Kyrylo Seliverstov.',
       'foot.privacy': 'Privacy Policy', 'foot.terms': 'Terms of Service',
       'player.close': 'Close', 'player.format': 'Format', 'player.share': 'Share', 'player.copied': 'Link copied', 'sec': 's', 'min': 'min'
