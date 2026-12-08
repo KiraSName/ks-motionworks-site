@@ -1,2 +1,10 @@
 # Непогоджені матеріали ВІТА: тільки локально, у Git не потрапляють
 media/_pending/
+
+# Секрети та локальні налаштування: у Git не потрапляють
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
