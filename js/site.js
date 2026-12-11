@@ -188,7 +188,7 @@
   ];
   var STEPS = [
     ['Бриф', 'Brief', 'Ви описуєте задачу й надсилаєте матеріали або приклади.', 'You describe the task and send materials or references.'],
-    ['Оцінка', 'Quote', 'Називаю вартість і термін. Фіксуємо їх до початку роботи.', 'I name the price and deadline. We fix both before work starts.'],
+    ['Оцінка', 'Quote', 'Називаю вартість і термін, фіксуємо їх у договорі. Роботу починаю після авансу 50% (великі проєкти оплачуються етапами), фінальні файли передаю після повної оплати.', 'I name the price and deadline, and we fix both in a contract. Work starts after a 50% advance (large projects are paid in stages), and final files are delivered after full payment.'],
     ['Чернетка', 'Draft', 'Показую першу версію, ви даєте правки.', 'I show a first version and you give feedback.'],
     ['Фінал', 'Delivery', 'Отримуєте готові файли в потрібних форматах.', 'You get final files in the formats you need.']
   ];
