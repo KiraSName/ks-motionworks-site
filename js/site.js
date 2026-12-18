@@ -14,9 +14,9 @@
       'works.h2': 'Роботи', 'works.lead': 'Натисніть на роботу, щоб подивитися її повністю.',
       'cat.all': 'Усі', 'cat.motion': 'Заставки й моушн', 'cat.infographics': 'Інфографіка й карти',
       'cat.video': 'Відео й реклама', 'cat.creatives': 'Рекламні креативи', 'cat.automation': 'Автоматизація AE', 'cat.experiments': 'Експерименти',
-      'cases.h2': 'Автоматизація: три кейси для телеканалів',
-      'cases.teaser': 'Коротко про три кейси. Повні описи, скриншоти й демо — на окремій сторінці.',
-      'cases.all': 'Усі кейси автоматизації', 'case.more': 'Докладніше', 'auto.title': 'Автоматизація для телеканалів: три кейси — Ks Motionworks',
+      'cases.h2': 'Автоматизація After Effects: чотири кейси',
+      'cases.teaser': 'Коротко про чотири кейси. Повні описи, скриншоти й демо — на окремій сторінці.',
+      'cases.all': 'Усі кейси автоматизації', 'case.more': 'Докладніше', 'auto.title': 'Автоматизація After Effects: чотири кейси — Ks Motionworks',
       'cases.lead': 'Від підготовлених матеріалів до готового випуску: що автоматизовано, що перевіряє оператор і який результат.',
       'case.manual': 'Що автоматизували', 'case.steps': 'Етапи', 'case.check': 'Що перевіряє оператор', 'case.result': 'Результат',
       'case.watch': 'Дивитися ролик', 'case.zoom': 'Збільшити', 'case.full': 'Повний приклад випуску · 2:31', 'case.tool': 'Пов’язаний інструмент',
@@ -52,9 +52,9 @@
       'works.h2': 'Work', 'works.lead': 'Click a piece to see it in full.',
       'cat.all': 'All', 'cat.motion': 'Openers & motion', 'cat.infographics': 'Infographics & maps',
       'cat.video': 'Video & ads', 'cat.creatives': 'Ad creatives', 'cat.automation': 'AE automation', 'cat.experiments': 'Experiments',
-      'cases.h2': 'Automation: three cases for TV channels',
-      'cases.teaser': 'A short look at three cases. Full descriptions, screenshots and demos are on a separate page.',
-      'cases.all': 'All automation cases', 'case.more': 'Read more', 'auto.title': 'Automation for TV channels: three cases — Ks Motionworks',
+      'cases.h2': 'After Effects automation: four cases',
+      'cases.teaser': 'A short look at four cases. Full descriptions, screenshots and demos are on a separate page.',
+      'cases.all': 'All automation cases', 'case.more': 'Read more', 'auto.title': 'After Effects automation: four cases — Ks Motionworks',
       'cases.lead': 'From prepared materials to a finished episode: what was automated, what the operator checks and the result.',
       'case.manual': 'What was automated', 'case.steps': 'Stages', 'case.check': 'What the operator checks', 'case.result': 'Result',
       'case.watch': 'Watch the video', 'case.zoom': 'Enlarge', 'case.full': 'Full example episode · 2:31', 'case.tool': 'Linked tool',
@@ -429,7 +429,39 @@
       ],
       result: { uk: 'Три випуски зі статусом Done в черзі Adobe Media Encoder. Чинне 20-секундне демо збережено.',
                 en: 'Three episodes with the Done status in the Adobe Media Encoder queue. The existing 20 s demo is kept.' },
-      fullFormat: 'ae-weather-full' }
+      fullFormat: 'ae-weather-full' },
+    { id: 'sarajevo', work: 'ae-template-sarajevo-1914',
+      title: { uk: '«Сараєво 1914»: шаблон After Effects з відео-референсу', en: '“Sarajevo 1914”: an After Effects template from a reference video' },
+      ctx: { uk: 'Тестове завдання · зібрано в After Effects через MCP з Claude', en: 'Test assignment · built in After Effects through MCP with Claude' },
+      posterCaption: { uk: 'До / після, 55 с', en: 'Before / after, 55 sec' },
+      short: { uk: 'Графіку з 13-секундного відео повторено в After Effects і зібрано в шаблон з полями.', en: 'Graphics from a 13-second video rebuilt in After Effects and packed into a template with fields.' },
+      manual: { uk: 'Повторення графіки з відео-референсу: сцени, рух і таймінг. Потім шаблон, у якому імена, дату, фото й колір пензля змінюють у полях, без переробки анімації.',
+                en: 'Rebuilding the graphics from a reference video: scenes, motion and timing. Then a template where the names, date, photo and brush colour are changed in fields, without redoing the animation.' },
+      steps: [
+        { img: 'sarajevo-1-before-after', w: 1280, h: 520,
+          t: { uk: 'Референс і відтворена сцена', en: 'The reference and the rebuilt scene' },
+          d: { uk: 'Ліворуч кадр 13-секундного референсу, праворуч та сама сцена, зібрана в After Effects: той самий рух і таймінг.',
+               en: 'On the left, a frame of the 13-second reference; on the right, the same scene rebuilt in After Effects: the same motion and timing.' },
+          alt: { uk: 'Кадр «до / після»: фото на старій картці в референсі й у відтвореній сцені', en: 'A before / after frame: a photo on an old card in the reference and in the rebuilt scene' } },
+        { img: 'sarajevo-2-ae', w: 1600, h: 900,
+          t: { uk: 'Збірка в After Effects через MCP', en: 'Built in After Effects through MCP' },
+          d: { uk: 'Композиції сцен, шари й ключі створено командами Claude через MCP-сервер After Effects. Праворуч унизу видно панель агента.',
+               en: 'The scene compositions, layers and keyframes were created by Claude commands through the After Effects MCP server. The agent panel is visible at the bottom right.' },
+          alt: { uk: 'Вікно After Effects: сцена з револьвером і портретом, шкала часу з маркерами, панель MCP-агента', en: 'After Effects window: a scene with a revolver and a portrait, a timeline with markers, the MCP agent panel' } },
+        { img: 'sarajevo-3-fields', w: 1280, h: 720,
+          t: { uk: 'Шість полів шаблону', en: 'Six template fields' },
+          d: { uk: 'Три рядки тексту, примітка з датою, фото й колір пензля. Анімація лишається тією самою, змінюється лише вміст.',
+               en: 'Three text lines, a date note, a photo and the brush colour. The animation stays the same; only the content changes.' },
+          alt: { uk: 'Сцена з написами GAVRILO і ПРИНЦИП поруч зі списком полів шаблону', en: 'A scene with the titles GAVRILO and PRINCIP next to the list of template fields' } }
+      ],
+      check: [
+        { uk: 'Рух і таймінг: кадри шаблону поруч із кадрами референсу.', en: 'Motion and timing: template frames next to the reference frames.' },
+        { uk: 'Довгі імена: чи вміщаються в мазок пензля (наприклад, «Франц Фердинанд» у два рядки).', en: 'Long names: whether they fit in the brush stroke (for example, “Franz Ferdinand” on two lines).' },
+        { uk: 'Нове фото: кадрування під картку.', en: 'A new photo: its framing on the card.' }
+      ],
+      result: { uk: 'Прев’ю 13 с у таймінгу референсу й шаблон After Effects із шістьма полями. У плеєрі є ролик «до / після», прев’ю і запис роботи в After Effects.',
+                en: 'A 13-second preview in the reference timing and an After Effects template with six fields. The player has the before / after video, the preview and a recording of the work in After Effects.' },
+      links: [{ format: 'ae-template-sarajevo-1914-screen', label: { uk: 'Запис роботи в After Effects', en: 'Recording of the work in After Effects' } }] }
   ];
 
   // нейтральна схема замість скриншота композиції: вигадані адреси, жодних кадрів і даних ВІТА
@@ -559,6 +591,11 @@
         var fb = el('button', 'case-link', t('case.full') + ' →'); fb.type = 'button';
         fb.addEventListener('click', function () { openPlayer(w, { format: c.fullFormat, autoplay: !coarse }); }); acts.appendChild(fb);
       }
+      (c.links || []).forEach(function (lk) {
+        if (!w || !(w.formats || []).some(function (f) { return f.id === lk.format; })) return;
+        var lb = el('button', 'case-link', L(lk.label) + ' →'); lb.type = 'button';
+        lb.addEventListener('click', function () { openPlayer(w, { format: lk.format, autoplay: !coarse }); }); acts.appendChild(lb);
+      });
       if (acts.childNodes.length) rs.appendChild(acts);
       foot.appendChild(ck); foot.appendChild(rs); art.appendChild(foot);
       box.appendChild(art);
